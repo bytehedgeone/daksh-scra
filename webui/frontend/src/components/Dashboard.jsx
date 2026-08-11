@@ -222,7 +222,7 @@ function VersionNotification({ versionInfo, latestRelease, githubChecked }) {
   if (dismissed || !versionInfo) return null
 
   const current = String(versionInfo.version).replace(/^v/i, '').trim()
-  const repoUrl = `https://github.com/${versionInfo.github_repo || 'coffeeandsecurity/DakshSCRA'}`
+  const repoUrl = `https://github.com/${versionInfo.github_repo || 'bytehedgeone/daksh-scra'}`
 
   /** Parse only the leading numeric portion — ignore -beta, -alpha, etc. */
   function numericVer(tag) {

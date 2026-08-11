@@ -4,7 +4,9 @@ __pycache__/
 *.pyo
 *.pyd
 venv/
+.venv/
 reports/
 runtime/
+docs/
 webui/frontend/node_modules/
 webui/frontend/dist/

@@ -128,8 +128,8 @@ export default function AboutPanel() {
               </a>
             </AboutRow>
             <AboutRow label="GitHub">
-              <a className="help-about-link" href="https://github.com/coffeeandsecurity/DakshSCRA" target="_blank" rel="noreferrer">
-                github.com/coffeeandsecurity/DakshSCRA
+              <a className="help-about-link" href="https://github.com/bytehedgeone/daksh-scra" target="_blank" rel="noreferrer">
+                github.com/bytehedgeone/daksh-scra
               </a>
             </AboutRow>
             <AboutRow label="License">

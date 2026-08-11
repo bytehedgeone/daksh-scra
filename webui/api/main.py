@@ -44,6 +44,32 @@ from .schemas import (
 
 app = FastAPI(title="DakshSCRA API", version="2.0.0")
 
+_ARTIFACT_ROOTS = (
+    (ROOT_DIR / "reports").resolve(),
+    (ROOT_DIR / "runtime" / "web_runs_v2").resolve(),
+)
+
+
+def _cors_origins() -> List[str]:
+    raw = os.environ.get("DAKSH_CORS_ORIGINS", "").strip()
+    if raw:
+        return [origin.strip() for origin in raw.split(",") if origin.strip()]
+    return ["*"]
+
+
+def _is_allowed_artifact(abs_path: Path) -> bool:
+    try:
+        resolved = abs_path.resolve()
+    except OSError:
+        return False
+    for root in _ARTIFACT_ROOTS:
+        try:
+            resolved.relative_to(root)
+            return True
+        except ValueError:
+            continue
+    return False
+
 
 def _enrich_file_path_findings(items):
     out = []
@@ -64,8 +90,8 @@ def _enrich_file_path_findings(items):
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=_cors_origins(),
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -348,18 +374,18 @@ def get_version():
     try:
         import sys as _sys
         _sys.path.insert(0, str(ROOT_DIR))
-        import yaml as _yaml
-        with open(ROOT_DIR / "config" / "tool.yaml", "r") as _f:
-            _cfg = _yaml.safe_load(_f)
-        ver = str(_cfg.get("release", "unknown"))
-        release_date = str(_cfg.get("release_date", "")) or None
+        from utils.config_utils import get_project_metadata
+        meta = get_project_metadata()
+        ver = meta["release"]
+        release_date = meta.get("release_date")
     except Exception:
         ver = "unknown"
         release_date = None
+        meta = {}
     return {
         "version": ver,
         "release_date": release_date,
-        "github_repo": "coffeeandsecurity/DakshSCRA",
+        "github_repo": meta.get("github_repo", "bytehedgeone/daksh-scra"),
     }
 
 
@@ -1171,6 +1197,9 @@ def get_artifact(path: str = Query(...), embed: bool = Query(False)):
     try:
         abs_path.relative_to(base.resolve())
     except Exception:
+        raise HTTPException(status_code=403, detail="forbidden_artifact")
+
+    if not _is_allowed_artifact(abs_path):
         raise HTTPException(status_code=403, detail="forbidden_artifact")
 
     if not abs_path.exists() or not abs_path.is_file():

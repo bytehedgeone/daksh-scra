@@ -1,10 +1,15 @@
 # Daksh SCRA (Source Code Review Assist)
 
+[![GitHub](https://img.shields.io/badge/GitHub-bytehedgeone%2Fdaksh--scra-181717?logo=github)](https://github.com/bytehedgeone/daksh-scra)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+
 ```
 Author:
 - Debasis Mohanty (d3basis.m0hanty@gmail.com)
 - Twitter / X: @coffeensecurity
 - www.coffeeandsecurity.com
+- Repository: https://github.com/bytehedgeone/daksh-scra
 ```
 
 ## About Daksh SCRA
@@ -52,14 +57,15 @@ Detailed documentation: [https://dakshlabs.com/#docs](https://dakshlabs.com/#doc
 ### 1. Download Daksh SCRA
 
 ```bash
-git clone https://github.com/coffeeandsecurity/DakshSCRA.git
+git clone https://github.com/bytehedgeone/daksh-scra.git
+cd daksh-scra
 ```
 
-Or download the latest zip from [https://github.com/coffeeandsecurity/DakshSCRA](https://github.com/coffeeandsecurity/DakshSCRA) and unzip it.
+Or download the latest zip from [https://github.com/bytehedgeone/daksh-scra](https://github.com/bytehedgeone/daksh-scra) and unzip it.
 
 ### 2. Setup a Virtual Environment
 
-> 💡 The virtual environment can be created in any directory - it does not need to be inside the DakshSCRA folder.
+> 💡 The virtual environment can be created in any directory - it does not need to be inside the project folder.
 
 #### Option A: One-Step Setup (Recommended)
 
@@ -67,25 +73,25 @@ Or download the latest zip from [https://github.com/coffeeandsecurity/DakshSCRA]
 python setup_env.py
 ```
 
-This script creates the virtual environment, installs all dependencies, and installs Playwright's Chromium browser (required for PDF export).
+This script creates a `venv` virtual environment, installs all dependencies, and installs Playwright's Chromium browser (required for PDF export).
 
 #### Option B: Manual Setup
 
 **Windows:**
 ```bash
-python -m venv daksh-env
-.\daksh-env\Scripts\activate
+python -m venv venv
+.\venv\Scripts\activate
 ```
 
 **macOS / Linux:**
 ```bash
-python3 -m venv daksh-env
-source daksh-env/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 ```
 
 Then install dependencies:
 ```bash
-cd path/to/DakshSCRA
+cd path/to/daksh-scra
 pip install -r requirements.txt
 playwright install chromium
 ```
@@ -287,7 +293,7 @@ RDL (Rule Description Language) is DakshSCRA's externalized rule-logic layer. In
 architecture:
 
 - XML rules remain the rule inventory and carry metadata such as `name`, `regex`, descriptions, and optional `scan_config`.
-- RDL logic is executed by [`core/rdl_engine.py`](/mnt/c/_Source/Developement/DakshSCRA/core/rdl_engine.py).
+- RDL logic is executed by [`core/rdl_engine.py`](core/rdl_engine.py).
 - Rule logic files live under `rules/scanning/logic/...` and are referenced from XML using `<rdl_ref>`.
 - `rdl_ref` values are resolved relative to `rules/scanning/`, for example:
   `logic/php/core/some_rule.rdl` -> `rules/scanning/logic/php/core/some_rule.rdl`
@@ -614,9 +620,9 @@ Copy `.env.example` to `.env` and set the paths for your machine before running 
 | Website | [coffeeandsecurity.com](https://www.coffeeandsecurity.com) |
 | Email | d3basis.m0hanty@gmail.com |
 | Twitter / X | [@coffeensecurity](https://x.com/coffeensecurity) |
-| Source | [github.com/coffeeandsecurity/DakshSCRA](https://github.com/coffeeandsecurity/DakshSCRA) |
+| Source | [github.com/bytehedgeone/daksh-scra](https://github.com/bytehedgeone/daksh-scra) |
 | License | GNU General Public License v3.0 (GPL-3.0) |
 
 If DakshSCRA has helped your team save significant time, effort, or cost, reduced dependence on expensive commercial tools, improved review coverage, or made code review more structured and effective, feel free to reach out and share your experience. I am always open to thoughtful feedback and interesting conversations.
 
-Found a bug or want to contribute? Open an issue or pull request on GitHub.
+Found a bug or want to contribute? Open an issue or pull request on [GitHub](https://github.com/bytehedgeone/daksh-scra).

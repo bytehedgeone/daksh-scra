@@ -33,7 +33,10 @@ reports/analysis/
 # Editor/OS artifacts
 # -----------------------------
 Thumbs.db
-.*
+.DS_Store
+*.swp
+*.swo
+*~
 
 
 # -----------------------------

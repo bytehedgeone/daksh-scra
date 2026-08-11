@@ -1,5 +1,7 @@
 tool_name: Daksh SCRA (Source Code Review Assist)
 author: Debasis Mohanty (d3basis.m0hanty@gmail.com)
+github_repo: bytehedgeone/daksh-scra
+website: https://www.coffeeandsecurity.com
 release: 0.37
 release_date: 2026-03-22
 display:

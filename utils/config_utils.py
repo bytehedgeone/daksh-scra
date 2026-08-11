@@ -43,33 +43,8 @@ def update_project_config(project_name, project_subtitle):
 
 
 
-def get_tool_version():
-    """
-    Retrieve the tool version from the YAML config file (`config/tool.yaml`).
-
-    Returns:
-        str: The version string (e.g., "0.26") if found, else "Unknown".
-    """
-    yaml = YAML()
-    try:
-        if not os.path.exists(runtime.toolConfig):
-            return "Unknown"
-        
-        with open(runtime.toolConfig, 'r') as file:
-            config_data = yaml.load(file)
-            return str(config_data.get("release", "Unknown"))
-    except Exception as e:
-        print(f"[!] Error reading version info from config: {e}")
-        return "Unknown"
-
-
-def get_tool_config():
-    """
-    Load the full tool configuration from `config/tool.yaml`.
-
-    Returns:
-        dict: Parsed YAML data or an empty dict on failure.
-    """
+def _load_tool_config_data():
+    """Load raw tool.yaml data or return an empty dict on failure."""
     yaml = YAML()
     try:
         if not os.path.exists(runtime.toolConfig):
@@ -80,6 +55,46 @@ def get_tool_config():
     except Exception as exc:
         print(f"[!] Error reading tool config: {exc}")
         return {}
+
+
+def get_tool_version():
+    """
+    Retrieve the tool version from the YAML config file (`config/tool.yaml`).
+
+    Returns:
+        str: The version string (e.g., "0.26") if found, else "Unknown".
+    """
+    return str(_load_tool_config_data().get("release", "Unknown"))
+
+
+def get_project_metadata():
+    """
+    Return canonical project metadata from config/tool.yaml with safe defaults.
+    """
+    import state.constants as constants
+
+    cfg = _load_tool_config_data()
+    github_repo = str(cfg.get("github_repo", constants.GITHUB_REPO)).strip() or constants.GITHUB_REPO
+    website = str(cfg.get("website", constants.WEBSITE_URL)).strip() or constants.WEBSITE_URL
+    return {
+        "tool_name": str(cfg.get("tool_name", "Daksh SCRA")).strip(),
+        "author": str(cfg.get("author", "")).strip(),
+        "github_repo": github_repo,
+        "github_url": f"https://github.com/{github_repo}",
+        "website": website,
+        "release": str(cfg.get("release", "Unknown")).strip() or "Unknown",
+        "release_date": str(cfg.get("release_date", "")).strip() or None,
+    }
+
+
+def get_tool_config():
+    """
+    Load the full tool configuration from `config/tool.yaml`.
+
+    Returns:
+        dict: Parsed YAML data or an empty dict on failure.
+    """
+    return _load_tool_config_data()
 
 
 def get_state_management_config():

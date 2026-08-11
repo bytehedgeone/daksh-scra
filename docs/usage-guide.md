@@ -1342,7 +1342,7 @@ The broader objective is straightforward: provide a serious open-source code rev
 | Website | [coffeeandsecurity.com](https://www.coffeeandsecurity.com) |
 | Email | d3basis.m0hanty@gmail.com |
 | Twitter / X | [@coffeensecurity](https://x.com/coffeensecurity) |
-| Source | [github.com/coffeeandsecurity/DakshSCRA](https://github.com/coffeeandsecurity/DakshSCRA) |
+| Source | [github.com/bytehedgeone/daksh-scra](https://github.com/bytehedgeone/daksh-scra) |
 | License | GNU General Public License v3.0 (GPL-3.0) |
 
 If DakshSCRA has helped your team save significant time, effort, or cost, reduced dependence on expensive commercial tools, improved review coverage, or made code review more structured and effective, feel free to reach out and share your experience. I am always open to thoughtful feedback and interesting conversations.
